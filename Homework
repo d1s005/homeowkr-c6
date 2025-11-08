@@ -1,0 +1,100 @@
+Program.cs
+using System;
+
+namespace Module8
+{
+    internal class Program
+    {
+        delegate int[] ArrayFilter(int[] arr);
+
+        static void Main(string[] args)
+        {
+            int[] numbers = { -2, 0, 1, 2, 3, 4, 5, 8, 7, 11, 13, 21, 22, 34, 68, 100, 121, 21321,  32451,    };
+
+            ArrayFilter evenNumbers = Even.Filter;
+            ArrayFilter oddNumbers = Odd.Filter;
+            ArrayFilter primeNumbers = PrimeNumbers.Filter;
+            ArrayFilter fibonacciNumbers = FibonacciNumbers.Filter;
+
+            Console.WriteLine("Even numbers: " + string.Join(", ", evenNumbers(numbers)));
+            Console.WriteLine("Odd numbers: " + string.Join(", ", oddNumbers(numbers)));
+            Console.WriteLine("Prime numbers: " + string.Join(", ", primeNumbers(numbers)));
+            Console.WriteLine("Fibonacci numbers: " + string.Join(", ", fibonacciNumbers(numbers)));
+        }
+    }
+}
+Even.cs
+using System;
+
+
+namespace Module8
+{
+    internal class Even
+    {
+        public static int[] Filter(int[] arr)
+        {
+            return arr.Where(n => n % 2 == 0).ToArray();
+        }
+    }
+}
+Odd.cs
+using System;
+
+
+namespace Module8
+{
+    internal class Odd
+    {
+        public static int[] Filter(int[] arr)
+        {
+            return arr.Where(n => n % 2 != 0).ToArray();
+        }
+    }
+}
+PrimeNumbers.cs
+using System;
+
+namespace Module8
+{
+    internal class PrimeNumbers
+    {
+        public static int[] Filter(int[] arr)
+        {
+            return Array.FindAll(arr, IsPrime);
+        }
+
+        private static bool IsPrime(int n)
+        {
+            if (n < 2) return false;
+            for (int i = 2; i <= Math.Sqrt(n); i++)
+                if (n % i == 0) return false;
+            return true;
+        }
+    }
+}
+FibonacciNumbers.cs
+using System;
+
+namespace Module8
+{
+    internal class FibonacciNumbers
+    {
+        public static int[] Filter(int[] arr)
+        {
+            return Array.FindAll(arr, IsFibonacci);
+        }
+
+        private static bool IsFibonacci(int n)
+        {
+            int a = 0, b = 1;
+            while (b < n)
+            {
+                int temp = b;
+                b += a;
+                a = temp;
+            }
+            return n == b || n == 0;
+        }
+    }
+}
+
